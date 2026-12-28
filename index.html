@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Census PE 35-Day Work Plan (English & Tamil)</title>
+  <style id="pageOrientationStyle">
+    @page {
+      size: A4 portrait;
+      margin: 7mm 7mm;
+    }
+  </style>
+  <style>
+    :root {
+      --primary: #16324f;
+      --primary-2: #1f4b73;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --ok-bg: #ecfdf5;
+      --ok-border: #059669;
+      --ok-text: #065f46;
+      --alert-bg: #fef2f2;
+      --alert-border: #dc2626;
+      --alert-text: #991b1b;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --start-bg: #dbeafe; --start-text: #1e40af;
+      --visit-bg: #dcfce7; --visit-text: #166534;
+      --revisit-bg: #fef3c7; --revisit-text: #92400e;
+      --final-bg: #f3e8ff; --final-text: #6b21a8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Tamil", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    /* Language visibility toggles (table & UI chrome) */
+    body[data-lang="en"] .lang-ta { display: none !important; }
+    body[data-lang="ta"] .lang-en { display: none !important; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #16324f 0%, #1f4b73 100%);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(22, 50, 79, 0.16);
+    }
+    header h1 { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.01em; }
+    header p { font-size: 0.8rem; color: #dbeafe; margin-top: 2px; }
+    .header-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Top Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toolbar-left { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill-group {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--primary); color: #fff; }
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #0f766e;
+      color: #0f766e;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auto-toggle input { width: 15px; height: 15px; cursor: pointer; accent-color: #0f766e; }
+    .save-status { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px 10px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .field label .lang-ta {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+
+    .role-fields { display: none; }
+    .role-fields.active { display: contents; }
+
+    .warning-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 6px;
+      color: var(--warn-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .warning-banner.show { display: block; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    button.action-btn {
+      padding: 7px 13px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-pdf { background: #b91c1c; color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fff; color: #b91c1c; border: 1px solid #b91c1c; }
+    button.action-btn:hover { opacity: 0.92; }
+
+    /* Profile & KPI */
+    .profile-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 4px 12px;
+      font-size: 0.8rem;
+    }
+    .profile-bar strong { color: var(--primary); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .kpi.alt { border-top-color: var(--accent); }
+    .kpi-label { font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .kpi-sub { font-size: 0.69rem; color: var(--muted); }
+
+    /* =====================================================================
+       BULLETPROOF DAILY MESSAGE BOX (pure block + HTML table, ZERO flexbox!)
+       Never clips or hides in mobile Chrome, Print Preview, or html2canvas!
+       ===================================================================== */
+    .daily-req-box {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 8px;
+      overflow: visible;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.14);
+    }
+    .daily-req-box.status-ahead,
+    .daily-req-box.status-done { border-color: #059669; }
+    .daily-req-box.status-behind { border-color: #d97706; }
+    .daily-req-box.status-urgent { border-color: #dc2626; }
+
+    .dr-head-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #0f766e;
+      color: #ffffff;
+      border-radius: 6px 6px 0 0;
+    }
+    .daily-req-box.status-ahead .dr-head-tbl,
+    .daily-req-box.status-done .dr-head-tbl { background: #059669; }
+    .daily-req-box.status-behind .dr-head-tbl { background: #b45309; }
+    .daily-req-box.status-urgent .dr-head-tbl { background: #b91c1c; }
+
+    .dr-head-tbl td {
+      border: none;
+      padding: 6px 12px;
+      vertical-align: middle;
+      color: #ffffff;
+    }
+    .dr-head-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .dr-status-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .dr-body {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      background: #ffffff;
+    }
+    .dr-msg-line {
+      display: block;
+      width: 100%;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #0f172a;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .dr-msg-ta {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #94a3b8;
+      line-height: 1.65;
+    }
+    .dr-lang-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: baseline;
+      background: #16324f;
+      color: #ffffff;
+    }
+    .dr-lang-tag.ta-tag { background: #0f766e; }
+    .dr-hl-time { color: #b91c1c; font-weight: 800; }
+    .dr-hl-num { color: #16324f; font-weight: 800; }
+    .dr-note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .dr-stats-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border-top: 1px solid #cbd5e1;
+      background: #f0fdfa;
+      border-radius: 0 0 6px 6px;
+    }
+    .daily-req-box.status-ahead .dr-stats-tbl,
+    .daily-req-box.status-done .dr-stats-tbl { background: #ecfdf5; }
+    .daily-req-box.status-behind .dr-stats-tbl { background: #fffbeb; }
+    .daily-req-box.status-urgent .dr-stats-tbl { background: #fef2f2; }
+
+    .dr-stats-tbl td {
+      border: none;
+      border-right: 1px solid #cbd5e1;
+      padding: 7px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .dr-stats-tbl td:last-child { border-right: none; }
+    .dr-stat-val { font-size: 1.05rem; font-weight: 800; color: #0f766e; line-height: 1.25; }
+    .dr-stat-val.time-val { color: #b91c1c; }
+    .dr-stat-lbl { font-size: 0.69rem; font-weight: 600; color: #475569; margin-top: 2px; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #16324f);
+      transition: width 0.25s ease;
+    }
+
+    /* Stage Strip */
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .stage-pill { border-radius: 5px; padding: 5px 8px; font-size: 0.72rem; line-height: 1.25; }
+    .st-start { background: var(--start-bg); color: var(--start-text); }
+    .st-visit { background: var(--visit-bg); color: var(--visit-text); }
+    .st-revisit { background: var(--revisit-bg); color: var(--revisit-text); }
+    .st-final { background: var(--final-bg); color: var(--final-text); }
+    .stage-pill strong { display: block; font-size: 0.74rem; }
+
+    /* Main Table */
+    .table-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table#planTable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 780px;
+    }
+    #planTable thead { display: table-header-group; }
+    #planTable th, #planTable td {
+      padding: 6px 6px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+      vertical-align: middle;
+    }
+    #planTable th {
+      background: #16324f;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    #planTable th .lang-ta { display: block; font-size: 0.7rem; font-weight: 400; color: #dbeafe; }
+    #planTable tbody tr:nth-child(even) { background: #f8fafc; }
+    #planTable tbody tr.row-logged { background: #f0fdf4 !important; }
+    #planTable tbody tr.row-skipped { background: #fef9c3 !important; color: #713f12; }
+    #planTable tfoot td {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-start { background: var(--start-bg); color: var(--start-text); }
+    .b-visit { background: var(--visit-bg); color: var(--visit-text); }
+    .b-revisit { background: var(--revisit-bg); color: var(--revisit-text); }
+    .b-final { background: var(--final-bg); color: var(--final-text); }
+
+    .target-was {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: #64748b;
+      line-height: 1.1;
+    }
+    .diff-chip {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-left: 3px;
+    }
+    .diff-up { background: #dcfce7; color: #166534; }
+    .diff-down { background: #fee2e2; color: #991b1b; }
+    .diff-eq { background: #e2e8f0; color: #334155; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    .editable {
+      min-width: 48px;
+      min-height: 22px;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    .actual-cell {
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      text-align: right;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .editable:focus { outline: 2px solid var(--primary); background: #eff6ff; }
+    .done-check { width: 15px; height: 15px; cursor: pointer; vertical-align: middle; }
+
+    /* Footer, Disclaimer & Attribution */
+    .footer-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 6px;
+      font-size: 0.74rem;
+      color: var(--warn-text);
+      line-height: 1.4;
+    }
+    .credit-line {
+      margin-top: 8px;
+      padding: 7px 12px;
+      background: #16324f;
+      color: #fff;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip, .stage-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Native Vector Print / PDF Styling */
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5px; line-height: 1.3; }
+      .no-print { display: none !important; }
+      header {
+        background: #16324f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 7px 12px;
+        margin-bottom: 6px;
+        border-radius: 4px;
+        box-shadow: none;
+      }
+      header h1 { font-size: 12pt; }
+      header p { font-size: 7.5pt; }
+      .header-badge { font-size: 6.5pt; padding: 2px 7px; }
+
+      .profile-bar {
+        padding: 4px 8px;
+        margin-bottom: 5px;
+        font-size: 7.8pt;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px 8px;
+      }
+      .kpi-strip { grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 5px; }
+      .kpi { padding: 4px 6px; }
+      .kpi-label { font-size: 6.8pt; }
+      .kpi-val { font-size: 10.5pt; }
+      .kpi-sub { font-size: 6.2pt; }
+
+      .daily-req-box {
+        display: block !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        margin-bottom: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .dr-head-tbl, .dr-stats-tbl, .dr-lang-tag, .dr-status-pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .dr-head-tbl td { padding: 4px 9px; }
+      .dr-head-title { font-size: 8.6pt; }
+      .dr-status-pill { font-size: 7pt; }
+      .dr-body { padding: 7px 10px; }
+      .dr-msg-line { font-size: 8.8pt; line-height: 1.48; }
+      .dr-note { font-size: 7pt; }
+      .dr-stat-val { font-size: 9.5pt; }
+      .dr-stat-lbl { font-size: 6.4pt; }
+
+      .progress-wrap { padding: 4px 8px; margin-bottom: 5px; }
+      .progress-top { font-size: 7pt; margin-bottom: 3px; }
+      .progress-track { height: 5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      .stage-strip { grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 5px; }
+      .stage-pill {
+        padding: 3px 5px;
+        font-size: 6.6pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .card { border: none; box-shadow: none; padding: 0; margin-bottom: 4px; }
+      table#planTable { width: 100%; min-width: 100%; font-size: 8pt; }
+      #planTable th {
+        background: #16324f !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 3px 3px;
+        font-size: 7.4pt;
+      }
+      #planTable th .lang-ta { font-size: 6.4pt; }
+      #planTable td { padding: 3.5px 4px; }
+      #planTable tr { page-break-inside: avoid; break-inside: avoid; }
+      #planTable tbody tr.row-logged,
+      #planTable tbody tr.row-skipped,
+      #planTable tfoot td,
+      .badge, .diff-chip {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .actual-cell { border: 1px solid #cbd5e1; }
+      .done-check { width: 11px; height: 11px; }
+
+      .footer-box {
+        padding: 5px 9px;
+        margin-top: 6px;
+        font-size: 6.8pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .credit-line {
+        background: #16324f !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 5px 9px;
+        margin-top: 4px;
+        font-size: 7.6pt;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body data-lang="bi">
+  <div class="container">
+    <header>
+      <div>
+        <h1>
+          <span class="lang-en">Census PE 35-Day Work Plan</span>
+          <span class="lang-en lang-ta"> / </span>
+          <span class="lang-ta">மக்கள்தொகை கணக்கெடுப்பு 35 நாள் திட்டம்</span>
+        </h1>
+        <p>
+          <span class="lang-en">Adaptive Bilingual Field Planner (Jan 25 – Feb 28)</span>
+          <span class="lang-en lang-ta"> • </span>
+          <span class="lang-ta">தானாகப் புதுப்பிக்கும் களப்பணித் திட்டம் மற்றும் கண்காணிப்பி</span>
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="header-badge" id="modeBadge">Enumerator Mode</div>
+        <div class="header-badge" id="orientBadge">A4 Portrait</div>
+      </div>
+    </header>
+
+    <!-- Top Controls -->
+    <div class="toolbar no-print">
+      <div class="toolbar-left">
+        <div class="pill-group" role="group" aria-label="Language">
+          <button class="pill-btn active" data-lang-btn="bi" onclick="setLang('bi')">EN + தமிழ்</button>
+          <button class="pill-btn" data-lang-btn="en" onclick="setLang('en')">English</button>
+          <button class="pill-btn" data-lang-btn="ta" onclick="setLang('ta')">தமிழ்</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Print Orientation">
+          <button class="pill-btn active" data-orient-btn="portrait" onclick="setOrientation('portrait')">Portrait</button>
+          <button class="pill-btn" data-orient-btn="landscape" onclick="setOrientation('landscape')">Landscape</button>
+        </div>
+        <label class="auto-toggle" title="Automatically adjust remaining days when Actual data is entered">
+          <input type="checkbox" id="autoAdjustToggle" checked onchange="recalcAndReplan(); scheduleSave();" />
+          <span>Auto-Adjust Plan / தானியங்கி திட்ட மாற்றம்</span>
+        </label>
+      </div>
+      <div class="save-status" id="saveStatus">Auto-save ready</div>
+    </div>
+
+    <!-- Input Panel -->
+    <div class="card no-print">
+      <div class="section-title">
+        <span>
+          <span class="lang-en">1. Role &amp; Block / Circle Details</span>
+          <span class="lang-en lang-ta"> / </span>
+          <span class="lang-ta">பதவி மற்றும் வட்ட விவரங்கள்</span>
+        </span>
+        <span style="font-size:0.74rem; color:var(--muted); font-weight:500;">Saved locally per EB / Circle in browser</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="enumRole">
+            <span class="lang-en">Role</span>
+            <span class="lang-ta">பதவி</span>
+          </label>
+          <select id="enumRole" onchange="onRoleChange()">
+            <option value="enumerator">Enumerator / கணக்கெடுப்பாளர்</option>
+            <option value="supervisor">Supervisor / மேற்பார்வையாளர்</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="enumName">
+            <span class="lang-en">Name</span>
+            <span class="lang-ta">பெயர்</span>
+          </label>
+          <input type="text" id="enumName" placeholder="Enter name / பெயர்" oninput="updateProfileBar(); scheduleSave();" />
+        </div>
+
+        <div class="field">
+          <label for="ebNumber">
+            <span class="lang-en" id="ebLabelEn">EB Block Number</span>
+            <span class="lang-ta" id="ebLabelTa">வட்ட எண் (EB)</span>
+          </label>
+          <input type="text" id="ebNumber" value="EB-001" placeholder="e.g., EB-042" oninput="updateProfileBar()" onchange="onBlockChange()" />
+        </div>
+
+        <div class="field">
+          <label for="startDate">
+            <span class="lang-en">Start Date</span>
+            <span class="lang-ta">தொடங்கும் தேதி</span>
+          </label>
+          <input type="date" id="startDate" value="2027-01-25" onchange="generatePlan()" />
+        </div>
+
+        <!-- Enumerator Specific Fields -->
+        <div class="role-fields active" id="enumFields">
+          <div class="field">
+            <label for="population">
+              <span class="lang-en">Population (AHL) *</span>
+              <span class="lang-ta">AHL-ன் படி மக்கள் தொகை</span>
+            </label>
+            <input type="number" id="population" min="1" value="800" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="censusHouses">
+              <span class="lang-en">Census Houses (AHL) *</span>
+              <span class="lang-ta">சென்சஸ் வீடுகளின் எண்ணிக்கை</span>
+            </label>
+            <input type="number" id="censusHouses" min="1" value="210" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="households">
+              <span class="lang-en">Households (AHL) *</span>
+              <span class="lang-ta">குடும்பங்களின் எண்ணிக்கை</span>
+            </label>
+            <input type="number" id="households" min="1" value="190" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="seCount">
+              <span class="lang-en">Self-Enumerated (SE) HH</span>
+              <span class="lang-ta">சுய-கணக்கெடுப்பு குடும்பங்கள்</span>
+            </label>
+            <input type="number" id="seCount" min="0" value="0" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="minsPerHH">
+              <span class="lang-en">Est. Minutes / HH</span>
+              <span class="lang-ta">ஒரு குடும்பத்திற்கு நேரம் (நிமிடம்)</span>
+            </label>
+            <input type="number" id="minsPerHH" min="5" max="120" value="25" oninput="validateInputs(); recalcAndReplan(); scheduleSave();" />
+          </div>
+          <div class="field">
+            <label for="callbackWindow">
+              <span class="lang-en">Revisit Hours</span>
+              <span class="lang-ta">மறுவருகை நேரம்</span>
+            </label>
+            <input type="text" id="callbackWindow" value="7–9 AM / 6–8 PM" oninput="scheduleSave()" />
+          </div>
+        </div>
+
+        <!-- Supervisor Specific Fields -->
+        <div class="role-fields" id="supFields">
+          <div class="field">
+            <label for="assignedEnums">
+              <span class="lang-en">Assigned Enumerators *</span>
+              <span class="lang-ta">கணக்கெடுப்பாளர்கள் எண்ணிக்கை</span>
+            </label>
+            <input type="number" id="assignedEnums" min="1" value="6" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="entriesPerEnum">
+              <span class="lang-en">Audit Entries / Enumerator</span>
+              <span class="lang-ta">ஒருவருக்கு சரிபார்ப்பு எண்ணிக்கை</span>
+            </label>
+            <input type="number" id="entriesPerEnum" min="1" value="40" oninput="validateInputs()" />
+          </div>
+          <div class="field">
+            <label for="minsPerEntry">
+              <span class="lang-en">Est. Minutes / Entry</span>
+              <span class="lang-ta">ஒரு பதிவுக்கு நேரம் (நிமிடம்)</span>
+            </label>
+            <input type="number" id="minsPerEntry" min="1" value="6" oninput="validateInputs(); recalcAndReplan(); scheduleSave();" />
+          </div>
+          <div class="field">
+            <label for="circleTotalHH">
+              <span class="lang-en">Total Circle HH (Optional)</span>
+              <span class="lang-ta">மொத்த வட்டக் குடும்பங்கள்</span>
+            </label>
+            <input type="number" id="circleTotalHH" min="0" value="1140" oninput="validateInputs()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-banner" id="warningBanner"></div>
+
+      <div class="actions">
+        <button class="action-btn btn-primary" onclick="generatePlan()">
+          <span class="lang-en">Generate Plan</span>
+          <span class="lang-en lang-ta"> / </span>
+          <span class="lang-ta">திட்டத்தை உருவாக்கு</span>
+        </button>
+        <button class="action-btn btn-pdf" id="pdfBtn" onclick="downloadPDF()">
+          <span class="lang-en">Download PDF (Auto)</span>
+          <span class="lang-en lang-ta"> • </span>
+          <span class="lang-ta">PDF பதிவிறக்கம்</span>
+        </button>
+        <button class="action-btn btn-accent" onclick="downloadCSV()">
+          <span class="lang-en">Download CSV (Excel)</span>
+          <span class="lang-en lang-ta"> • </span>
+          <span class="lang-ta">CSV</span>
+        </button>
+        <button class="action-btn btn-danger" onclick="resetCurrentData()">
+          <span class="lang-en">Reset Saved Data</span>
+          <span class="lang-en lang-ta"> / </span>
+          <span class="lang-ta">மீட்டமை</span>
+        </button>
+      </div>
+      <p style="font-size:0.73rem; color:var(--muted); margin-top:6px;">
+        <strong>Smart Auto-Plan:</strong> Enter daily numbers in the <strong>Actual / முடித்தவை</strong> column — remaining days, daily hours, English &amp; Tamil messages, KPIs, and PDF update automatically.
+      </p>
+    </div>
+
+    <!-- Printable Report Area -->
+    <div class="profile-bar" id="profileBar"></div>
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <!-- Always-Visible Bilingual Daily Time & Target Message Box -->
+    <div class="daily-req-box" id="dailyActionBox"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="progressLabel">Progress: 0 / 0 completed (0%)</span>
+        <span id="progressRight">Remaining: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="stage-strip" id="stageStrip"></div>
+
+    <!-- Main 35-Day Table -->
+    <div class="card" style="padding:8px 10px;">
+      <div class="table-hint no-print">
+        Tip: Type completed counts in the dashed <strong>Actual / முடித்தவை</strong> box (use <code>0</code> for a leave/rain day). Future day targets auto-adjust immediately!
+      </div>
+      <div class="table-wrap">
+        <table id="planTable">
+          <thead id="planHead"></thead>
+          <tbody id="planBody"></tbody>
+          <tfoot id="planFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- Disclaimer & Credit -->
+    <div class="footer-box">
+      <strong>DISCLAIMER / பொறுப்புத்துறப்பு:</strong> This planning tool is an independent, unofficial personal aid created solely to help enumerators and supervisors organize daily fieldwork. It is <strong>NOT an official government application, circular, or template</strong> of the Office of the Registrar General &amp; Census Commissioner, India (ORGI) or the Directorate of Census Operations. Always follow official instructions, timelines, and mobile app guidelines issued by your Charge Officer / Supervisor.
+    </div>
+    <div class="credit-line">
+      DESIGNED BY RAMACHANDRAN TS, (FIELD TRAINER), ELT, GHSS ERASAKKANAYAKANUR, THENI DISTRICT
+    </div>
+  </div>
+
+  <script>
+    let baseRows = [];
+    let currentRows = [];
+    let planMeta = {};
+    let lastSummary = {
+      msgEn: '',
+      msgTa: '',
+      subNote: '',
+      statusText: 'Baseline Plan / அடிப்படை திட்டம்',
+      statusClass: '',
+      timeVal: '',
+      rateVal: '',
+      remVal: '',
+      rateLbl: '',
+      remLbl: '',
+      reminderShort: ''
+    };
+    let saveTimer = null;
+
+    function getRole() {
+      return document.getElementById('enumRole').value;
+    }
+
+    function getStorageKey() {
+      const role = getRole();
+      const eb = (document.getElementById('ebNumber').value.trim() || 'EB-001').toUpperCase().replace(/[^A-Z0-9_-]/g, '_');
+      const start = document.getElementById('startDate').value || '2027-01-25';
+      return `census_pe_v9_${role}_${eb}_${start}`;
+    }
+
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langBtn === lang);
+      });
+    }
+
+    function setOrientation(orient) {
+      const styleEl = document.getElementById('pageOrientationStyle');
+      styleEl.textContent = `@page { size: A4 ${orient}; margin: 6mm 6mm; }`;
+      document.getElementById('orientBadge').textContent = orient === 'landscape' ? 'A4 Landscape' : 'A4 Portrait';
+      document.querySelectorAll('[data-orient-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.orientBtn === orient);
+      });
+    }
+
+    function onRoleChange() {
+      const role = getRole();
+      const isSup = role === 'supervisor';
+      document.getElementById('enumFields').classList.toggle('active', !isSup);
+      document.getElementById('supFields').classList.toggle('active', isSup);
+      document.getElementById('ebLabelEn').textContent = isSup ? 'Circle / Zone ID' : 'EB Block Number';
+      document.getElementById('ebLabelTa').textContent = isSup ? 'மேற்பார்வை வட்ட எண்' : 'வட்ட எண் (EB)';
+      document.getElementById('modeBadge').textContent = isSup ? 'Supervisor Mode' : 'Enumerator Mode';
+      loadSavedStateIfPresent();
+      validateInputs();
+      generatePlan();
+    }
+
+    function onBlockChange() {
+      loadSavedStateIfPresent();
+      generatePlan();
+    }
+
+    function validateInputs() {
+      const role = getRole();
+      const banner = document.getElementById('warningBanner');
+      const warnings = [];
+
+      if (role === 'enumerator') {
+        const houses = parseInt(document.getElementById('censusHouses').value, 10) || 0;
+        const hh = parseInt(document.getElementById('households').value, 10) || 0;
+        const se = parseInt(document.getElementById('seCount').value, 10) || 0;
+        const minsHH = parseInt(document.getElementById('minsPerHH').value, 10) || 0;
+        if (hh > houses) {
+          warnings.push('Check AHL counts: Households exceed Census Houses (verify if multiple families share houses).');
+        }
+        if (se > hh) {
+          warnings.push('Self-Enumerated (SE) count cannot exceed total Households — it will be capped in the plan.');
+        }
+        if (minsHH < 10) {
+          warnings.push('Low interview time (<10 min/HH) may underestimate door-to-door survey duration.');
+        }
+      } else {
+        const mins = parseInt(document.getElementById('minsPerEntry').value, 10) || 0;
+        if (mins < 2) {
+          warnings.push('Very low audit time (<2 min/entry) may underestimate spot-check and remark time.');
+        }
+      }
+
+      if (warnings.length) {
+        banner.textContent = warnings.join(' ');
+        banner.classList.add('show');
+      } else {
+        banner.textContent = '';
+        banner.classList.remove('show');
+      }
+    }
+
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDurationEn(totalMins) {
+      if (totalMins <= 0) return '0 min (0.0 hrs)';
+      const m = Math.round(totalMins);
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      const dec = (m / 60).toFixed(1);
+      if (h === 0) return `${rem} min (~${dec} hrs)`;
+      if (rem === 0) return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+      return `${h} hr ${rem} min (~${dec} hrs)`;
+    }
+
+    function formatDurationTa(totalMins) {
+      if (totalMins <= 0) return '0 நிமிடம் (0.0 மணி நேரம்)';
+      const m = Math.round(totalMins);
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      const dec = (m / 60).toFixed(1);
+      if (h === 0) return `${rem} நிமிடம் (~${dec} மணி நேரம்)`;
+      if (rem === 0) return `${h} மணி நேரம்`;
+      return `${h} மணி ${rem} நிமிடம் (~${dec} மணி நேரம்)`;
+    }
+
+    function formatRange(val) {
+      const lo = Math.floor(val);
+      const hi = Math.ceil(val);
+      return lo === hi ? `${lo}` : `${lo}–${hi}`;
+    }
+
+    function formatDate(d) {
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + ' ' + d.toLocaleDateString('en-GB', { weekday: 'short' });
+    }
+
+    function distribute(total, days) {
+      if (days <= 0) return [];
+      const arr = [];
+      const base = Math.floor(total / days);
+      let rem = total % days;
+      for (let i = 0; i < days; i++) {
+        arr.push(base + (rem > 0 ? 1 : 0));
+        if (rem > 0) rem--;
+      }
+      return arr;
+    }
+
+    function parseActualInt(rawText) {
+      const cleaned = String(rawText || '').replace(/,/g, '').trim();
+      if (!cleaned) return null;
+      if (!/^\d+$/.test(cleaned)) return null;
+      return parseInt(cleaned, 10);
+    }
+
+    function getSavedData() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveState, 300);
+    }
+
+    function saveState() {
+      try {
+        const rowEdits = {};
+        document.querySelectorAll('#planBody tr').forEach((tr, idx) => {
+          const a = tr.querySelector('.actual-cell');
+          const p = tr.querySelector('.pending-cell');
+          const n = tr.querySelector('.note-cell');
+          const chk = tr.querySelector('.done-check');
+          rowEdits[idx] = {
+            c1: a ? a.innerText.trim() : '',
+            c2: p ? p.innerText.trim() : '',
+            note: n ? n.innerText.trim() : '',
+            done: chk ? chk.checked : false
+          };
+        });
+
+        const payload = {
+          name: document.getElementById('enumName').value.trim(),
+          population: document.getElementById('population').value,
+          censusHouses: document.getElementById('censusHouses').value,
+          households: document.getElementById('households').value,
+          seCount: document.getElementById('seCount').value,
+          minsPerHH: document.getElementById('minsPerHH').value,
+          callbackWindow: document.getElementById('callbackWindow').value,
+          assignedEnums: document.getElementById('assignedEnums').value,
+          entriesPerEnum: document.getElementById('entriesPerEnum').value,
+          minsPerEntry: document.getElementById('minsPerEntry').value,
+          circleTotalHH: document.getElementById('circleTotalHH').value,
+          autoAdjust: document.getElementById('autoAdjustToggle').checked,
+          rowEdits,
+          updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        localStorage.setItem(getStorageKey(), JSON.stringify(payload));
+        document.getElementById('saveStatus').textContent = `Saved locally at ${payload.updatedAt}`;
+      } catch (e) {
+        document.getElementById('saveStatus').textContent = 'Auto-save unavailable';
+      }
+    }
+
+    function loadSavedStateIfPresent() {
+      const saved = getSavedData();
+      if (!saved) {
+        document.getElementById('saveStatus').textContent = 'New block (not yet saved)';
+        return null;
+      }
+      if (saved.name !== undefined) document.getElementById('enumName').value = saved.name;
+      if (saved.population !== undefined) document.getElementById('population').value = saved.population;
+      if (saved.censusHouses !== undefined) document.getElementById('censusHouses').value = saved.censusHouses;
+      if (saved.households !== undefined) document.getElementById('households').value = saved.households;
+      if (saved.seCount !== undefined) document.getElementById('seCount').value = saved.seCount;
+      if (saved.minsPerHH !== undefined) document.getElementById('minsPerHH').value = saved.minsPerHH;
+      if (saved.callbackWindow !== undefined) document.getElementById('callbackWindow').value = saved.callbackWindow;
+      if (saved.assignedEnums !== undefined) document.getElementById('assignedEnums').value = saved.assignedEnums;
+      if (saved.entriesPerEnum !== undefined) document.getElementById('entriesPerEnum').value = saved.entriesPerEnum;
+      if (saved.minsPerEntry !== undefined) document.getElementById('minsPerEntry').value = saved.minsPerEntry;
+      if (saved.circleTotalHH !== undefined) document.getElementById('circleTotalHH').value = saved.circleTotalHH;
+      if (saved.autoAdjust !== undefined) document.getElementById('autoAdjustToggle').checked = Boolean(saved.autoAdjust);
+      document.getElementById('saveStatus').textContent = `Restored saved data (${saved.updatedAt || ''})`;
+      return saved;
+    }
+
+    function resetCurrentData() {
+      if (!confirm('Clear saved entries for this EB / Circle?')) return;
+      try {
+        localStorage.removeItem(getStorageKey());
+      } catch (e) {}
+      document.getElementById('autoAdjustToggle').checked = true;
+      document.getElementById('saveStatus').textContent = 'Cleared saved data';
+      generatePlan(true);
+    }
+
+    function updateProfileBar() {
+      const isSup = getRole() === 'supervisor';
+      const name = escHtml(document.getElementById('enumName').value.trim() || '__________________');
+      const eb = escHtml(document.getElementById('ebNumber').value.trim() || (isSup ? 'CIRCLE-01' : 'EB-001'));
+
+      if (!isSup) {
+        document.getElementById('profileBar').innerHTML = `
+          <div><strong><span class="lang-en">Name</span><span class="lang-ta"> பெயர்</span>:</strong> ${name}</div>
+          <div><strong><span class="lang-en">Role</span><span class="lang-ta"> பதவி</span>:</strong> Enumerator / கணக்கெடுப்பாளர்</div>
+          <div><strong><span class="lang-en">EB Block</span><span class="lang-ta"> வட்ட எண்</span>:</strong> ${eb}</div>
+          <div><strong><span class="lang-en">AHL Houses</span><span class="lang-ta"> வீடுகள்</span>:</strong> ${planMeta.houses}</div>
+          <div><strong><span class="lang-en">AHL Households</span><span class="lang-ta"> குடும்பங்கள்</span>:</strong> ${planMeta.totalTarget}</div>
+          <div><strong><span class="lang-en">AHL Population</span><span class="lang-ta"> மக்கள் தொகை</span>:</strong> ${planMeta.pop}</div>
+        `;
+      } else {
+        const perEnumHours = ((planMeta.perEnum * planMeta.minsPerUnit) / 60).toFixed(1);
+        document.getElementById('profileBar').innerHTML = `
+          <div><strong><span class="lang-en">Name</span><span class="lang-ta"> பெயர்</span>:</strong> ${name}</div>
+          <div><strong><span class="lang-en">Role</span><span class="lang-ta"> பதவி</span>:</strong> Supervisor / மேற்பார்வையாளர்</div>
+          <div><strong><span class="lang-en">Circle ID</span><span class="lang-ta"> வட்ட எண்</span>:</strong> ${eb}</div>
+          <div><strong><span class="lang-en">Enumerators</span><span class="lang-ta"> கணக்கெடுப்பாளர்கள்</span>:</strong> ${planMeta.enumCount}</div>
+          <div><strong><span class="lang-en">Audit / Person</span><span class="lang-ta"> ஒருவருக்கு ஆய்வு</span>:</strong> ${planMeta.perEnum} (~${perEnumHours} hrs)</div>
+          <div><strong><span class="lang-en">Circle Total HH</span><span class="lang-ta"> மொத்த குடும்பங்கள்</span>:</strong> ${planMeta.circleHH || '-'}</div>
+        `;
+      }
+    }
+
+    function generatePlan(ignoreSaved = false) {
+      validateInputs();
+      const isSup = getRole() === 'supervisor';
+      const saved = ignoreSaved ? null : getSavedData();
+      const startStr = document.getElementById('startDate').value || '2027-01-25';
+      const startDate = new Date(startStr + 'T00:00:00');
+      const totalDays = 35;
+
+      baseRows = [];
+
+      if (!isSup) {
+        const pop = Math.max(1, parseInt(document.getElementById('population').value, 10) || 800);
+        const houses = Math.max(1, parseInt(document.getElementById('censusHouses').value, 10) || 210);
+        const hh = Math.max(1, parseInt(document.getElementById('households').value, 10) || 190);
+        const seHH = Math.min(Math.max(0, parseInt(document.getElementById('seCount').value, 10) || 0), hh);
+        const minsPerHH = Math.max(5, parseInt(document.getElementById('minsPerHH').value, 10) || 25);
+        const cbWin = document.getElementById('callbackWindow').value.trim() || '7–9 AM / 6–8 PM';
+
+        const s1Days = 3, s2Days = 20, s3Days = 7;
+        const s1Total = Math.min(Math.max(Math.round(hh * 0.10), seHH), Math.round(hh * 0.25));
+        const s3Total = Math.max(1, Math.round(hh * 0.05));
+        const s2Total = Math.max(0, hh - s1Total - s3Total);
+
+        const s1Arr = distribute(s1Total, s1Days);
+        const s2Arr = distribute(s2Total, s2Days);
+        const s3Arr = distribute(s3Total, s3Days);
+
+        planMeta = {
+          isSup: false,
+          pop,
+          houses,
+          totalTarget: hh,
+          seHH,
+          minsPerUnit: minsPerHH,
+          cbWin,
+          avgHh: pop / hh,
+          s1Total,
+          s2Total,
+          s3Total,
+          baseDailyMain: s2Total / s2Days
+        };
+
+        for (let i = 0; i < totalDays; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          let stage = 4, workEn = '', workTa = '', badgeClass = '', baseTarget = 0, note = '';
+
+          if (i < s1Days) {
+            stage = 1; workEn = 'Setup & SE'; workTa = 'தொடக்கம் & SE'; badgeClass = 'b-start'; baseTarget = s1Arr[i];
+            note = i === 0 ? 'App sync, map & SE check' : (i === 1 ? 'Verify SE IDs & Lane 1' : 'Finish SE fast-track');
+          } else if (i < s1Days + s2Days) {
+            stage = 2; workEn = 'House Visits'; workTa = 'வீடு வீடாக'; badgeClass = 'b-visit'; baseTarget = s2Arr[i - s1Days];
+            const w = d.getDay();
+            note = (w === 0 || w === 6) ? 'Weekend: locked/working HH' : 'Door-to-door + evening sync';
+          } else if (i < s1Days + s2Days + s3Days) {
+            stage = 3; workEn = 'Revisits'; workTa = 'மறுவருகை'; badgeClass = 'b-revisit'; baseTarget = s3Arr[i - s1Days - s2Days];
+            note = `${cbWin} locked HH`;
+          } else {
+            stage = 4; workEn = 'Final Check'; workTa = 'இறுதிச் சரிபார்ப்பு'; badgeClass = 'b-final'; baseTarget = 0;
+            note = (i === totalDays - 1) ? 'Final sync & handover' : 'Clear Supervisor flags';
+          }
+
+          baseRows.push({ day: i + 1, dateStr: formatDate(d), stage, workEn, workTa, badgeClass, baseTarget, note });
+        }
+
+        document.getElementById('planHead').innerHTML = `
+          <tr>
+            <th style="width:4%;"><span class="lang-en">Day</span><span class="lang-ta">நாள்</span></th>
+            <th style="width:11%;"><span class="lang-en">Date</span><span class="lang-ta">தேதி</span></th>
+            <th style="width:18%;"><span class="lang-en">Work Type</span><span class="lang-ta">பணி வகை</span></th>
+            <th style="width:8%;"><span class="lang-en">Target HH</span><span class="lang-ta">இலக்கு</span></th>
+            <th style="width:7%;"><span class="lang-en">Est. Pop</span><span class="lang-ta">மக்கள்</span></th>
+            <th style="width:7%;"><span class="lang-en">Cumul.</span><span class="lang-ta">மொத்தம்</span></th>
+            <th style="width:5%;"><span class="lang-en">%</span><span class="lang-ta">சதவீதம்</span></th>
+            <th style="width:8%;"><span class="lang-en">Actual</span><span class="lang-ta">முடித்தவை</span></th>
+            <th style="width:9%;"><span class="lang-en">Locked No.</span><span class="lang-ta">பூட்டிய வீடு</span></th>
+            <th style="width:4%;"><span class="lang-en">Done</span><span class="lang-ta">சரி</span></th>
+            <th style="width:19%;"><span class="lang-en">Action / Remarks</span><span class="lang-ta">செயல்பாடு / குறிப்பு</span></th>
+          </tr>
+        `;
+      } else {
+        const enumCount = Math.max(1, parseInt(document.getElementById('assignedEnums').value, 10) || 6);
+        const perEnum = Math.max(1, parseInt(document.getElementById('entriesPerEnum').value, 10) || 40);
+        const mins = Math.max(1, parseInt(document.getElementById('minsPerEntry').value, 10) || 6);
+        const circleHH = Math.max(0, parseInt(document.getElementById('circleTotalHH').value, 10) || 0);
+        const totalAudit = enumCount * perEnum;
+
+        const s1Days = 3, s2Days = 20, s3Days = 7;
+        const s1Total = Math.round(totalAudit * 0.10);
+        const s3Total = Math.round(totalAudit * 0.10);
+        const s2Total = Math.max(0, totalAudit - s1Total - s3Total);
+
+        const s1Arr = distribute(s1Total, s1Days);
+        const s2Arr = distribute(s2Total, s2Days);
+        const s3Arr = distribute(s3Total, s3Days);
+
+        planMeta = {
+          isSup: true,
+          enumCount,
+          perEnum,
+          circleHH,
+          totalTarget: totalAudit,
+          minsPerUnit: mins,
+          s1Total,
+          s2Total,
+          s3Total,
+          baseDailyMain: s2Total / s2Days
+        };
+
+        for (let i = 0; i < totalDays; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          let stage = 4, workEn = '', workTa = '', badgeClass = '', baseTarget = 0, note = '';
+          const enumTag = `EB-${((i % enumCount) + 1)}`;
+
+          if (i < s1Days) {
+            stage = 1; workEn = 'Setup & Sync'; workTa = 'தொடக்கம்'; badgeClass = 'b-start'; baseTarget = s1Arr[i];
+            note = `Verify app sync & SE status (${enumTag})`;
+          } else if (i < s1Days + s2Days) {
+            stage = 2; workEn = 'Audit & Spot Check'; workTa = 'ஆய்வு'; badgeClass = 'b-visit'; baseTarget = s2Arr[i - s1Days];
+            note = `Review entries & send flags (${enumTag})`;
+          } else if (i < s1Days + s2Days + s3Days) {
+            stage = 3; workEn = 'Re-verification'; workTa = 'மறுசரிபார்ப்பு'; badgeClass = 'b-revisit'; baseTarget = s3Arr[i - s1Days - s2Days];
+            note = 'Re-check flagged / locked HH';
+          } else {
+            stage = 4; workEn = 'Circle Sign-off'; workTa = 'இறுதிச் சரிபார்ப்பு'; badgeClass = 'b-final'; baseTarget = 0;
+            note = (i === totalDays - 1) ? 'Final circle sign-off' : 'Confirm 100% app sync';
+          }
+
+          baseRows.push({ day: i + 1, dateStr: formatDate(d), stage, workEn, workTa, badgeClass, baseTarget, note });
+        }
+
+        document.getElementById('planHead').innerHTML = `
+          <tr>
+            <th style="width:4%;"><span class="lang-en">Day</span><span class="lang-ta">நாள்</span></th>
+            <th style="width:11%;"><span class="lang-en">Date</span><span class="lang-ta">தேதி</span></th>
+            <th style="width:18%;"><span class="lang-en">Work Type</span><span class="lang-ta">பணி வகை</span></th>
+            <th style="width:8%;"><span class="lang-en">Target</span><span class="lang-ta">இலக்கு</span></th>
+            <th style="width:7%;"><span class="lang-en">Est. Time</span><span class="lang-ta">நேரம்</span></th>
+            <th style="width:7%;"><span class="lang-en">Cumul.</span><span class="lang-ta">மொத்தம்</span></th>
+            <th style="width:5%;"><span class="lang-en">%</span><span class="lang-ta">சதவீதம்</span></th>
+            <th style="width:8%;"><span class="lang-en">Checked</span><span class="lang-ta">சரிபார்த்தவை</span></th>
+            <th style="width:9%;"><span class="lang-en">Flagged</span><span class="lang-ta">திருத்தம்</span></th>
+            <th style="width:4%;"><span class="lang-en">Done</span><span class="lang-ta">சரி</span></th>
+            <th style="width:19%;"><span class="lang-en">Action / Remarks</span><span class="lang-ta">செயல்பாடு / குறிப்பு</span></th>
+          </tr>
+        `;
+      }
+
+      updateProfileBar();
+
+      const rowEdits = (saved && saved.rowEdits) ? saved.rowEdits : {};
+      document.getElementById('planBody').innerHTML = baseRows.map((r, idx) => {
+        const re = rowEdits[idx] || {};
+        const workLabel = `<span class="lang-en">${r.workEn}</span><span class="lang-en lang-ta"> / </span><span class="lang-ta">${r.workTa}</span>`;
+        const noteVal = (re.note !== undefined && re.note !== '') ? re.note : r.note;
+        return `
+          <tr data-idx="${idx}">
+            <td class="center">${r.day}</td>
+            <td><strong>${r.dateStr}</strong></td>
+            <td><span class="badge ${r.badgeClass}">${workLabel}</span></td>
+            <td class="num target-cell"><strong>${r.baseTarget}</strong></td>
+            <td class="num extra-cell">-</td>
+            <td class="num cumul-cell">0</td>
+            <td class="num pct-cell">0%</td>
+            <td><div class="editable actual-cell" contenteditable="true" inputmode="numeric" oninput="recalcAndReplan(); scheduleSave();">${escHtml(re.c1 || '')}</div></td>
+            <td><div class="editable pending-cell" contenteditable="true" oninput="recalcAndReplan(); scheduleSave();">${escHtml(re.c2 || '')}</div></td>
+            <td class="center"><input type="checkbox" class="done-check" ${re.done ? 'checked' : ''} onchange="recalcAndReplan(); scheduleSave();" /></td>
+            <td><div class="editable note-cell" contenteditable="true" oninput="scheduleSave();">${escHtml(noteVal)}</div></td>
+          </tr>
+        `;
+      }).join('');
+
+      recalcAndReplan();
+      if (!ignoreSaved) saveState();
+    }
+
+    // Core Adaptive Auto-Replan Engine (updates DOM cells in-place to keep typing focus!)
+    function recalcAndReplan() {
+      const trs = Array.from(document.querySelectorAll('#planBody tr'));
+      if (!trs.length || !baseRows.length) return;
+
+      const isSup = planMeta.isSup;
+      const totalTarget = planMeta.totalTarget;
+      const minsPerUnit = Math.max(1, parseInt(isSup ? document.getElementById('minsPerEntry').value : document.getElementById('minsPerHH').value, 10) || planMeta.minsPerUnit);
+      planMeta.minsPerUnit = minsPerUnit;
+      const autoAdjust = document.getElementById('autoAdjustToggle').checked;
+
+      // Read user actuals, flags, and checkboxes
+      const actuals = new Array(baseRows.length).fill(null);
+      let lastLoggedIdx = -1;
+      let totalActual = 0;
+      let pendingCount = 0;
+      let doneDays = 0;
+
+      trs.forEach((tr, i) => {
+        const aTxt = tr.querySelector('.actual-cell')?.innerText || '';
+        const aVal = parseActualInt(aTxt);
+        actuals[i] = aVal;
+        if (aVal !== null) {
+          lastLoggedIdx = i;
+          totalActual += aVal;
+        }
+        const pTxt = tr.querySelector('.pending-cell')?.innerText.trim() || '';
+        if (pTxt) pendingCount += 1;
+        if (tr.querySelector('.done-check')?.checked) doneDays += 1;
+      });
+
+      const hasActuals = lastLoggedIdx >= 0;
+      const remaining = Math.max(0, totalTarget - totalActual);
+      const surplus = Math.max(0, totalActual - totalTarget);
+      const pctDone = totalTarget > 0 ? Math.min(100, Math.round((totalActual / totalTarget) * 100)) : 0;
+
+      // Planned cumulative through lastLoggedIdx
+      let plannedThroughLast = 0;
+      if (hasActuals) {
+        for (let i = 0; i <= lastLoggedIdx; i++) {
+          plannedThroughLast += baseRows[i].baseTarget;
+        }
+      }
+      const variance = hasActuals ? (totalActual - plannedThroughLast) : 0;
+
+      // Compute adjusted targets for all 35 days
+      const adjTargets = baseRows.map(r => r.baseTarget);
+      let usedRevisitCatchup = false;
+      let usedFinalCatchup = false;
+      let activeDaysForRate = 20;
+      let activeUnitsForRate = planMeta.s2Total;
+      let rateScopeEn = isSup ? 'the 20 main audit days' : 'the 20 main house-visit days';
+      let rateScopeTa = isSup ? 'முக்கிய 20 ஆய்வு நாட்களில்' : 'முக்கிய 20 வீடு வீடான களப்பணி நாட்களில்';
+
+      if (hasActuals && autoAdjust) {
+        // Clear future open slots first
+        const openS1 = [], openS2 = [], openS3 = [], openS4 = [];
+        for (let i = lastLoggedIdx + 1; i < baseRows.length; i++) {
+          adjTargets[i] = 0;
+          if (baseRows[i].stage === 1) openS1.push(i);
+          else if (baseRows[i].stage === 2) openS2.push(i);
+          else if (baseRows[i].stage === 3) openS3.push(i);
+          else openS4.push(i);
+        }
+
+        if (remaining > 0) {
+          const openMain = openS1.concat(openS2);
+          const openActive = openMain.concat(openS3);
+
+          if (openActive.length === 0) {
+            // Only Days 31-35 left; preserve Day 35 as sign-off if possible
+            const slots = openS4.length > 1 ? openS4.slice(0, openS4.length - 1) : openS4;
+            if (slots.length > 0) {
+              usedFinalCatchup = true;
+              const arr = distribute(remaining, slots.length);
+              slots.forEach((idx, k) => { adjTargets[idx] = arr[k]; });
+              activeDaysForRate = slots.length;
+              activeUnitsForRate = remaining;
+              rateScopeEn = `the final ${slots.length} check day(s)`;
+              rateScopeTa = `இறுதி ${slots.length} சரிபார்ப்பு நாட்களில்`;
+            }
+          } else {
+            // Determine whether openS1+openS2 can comfortably handle work (<= 1.25x baseline pace)
+            const paceIfMainOnly = openMain.length > 0 ? (remaining / openMain.length) : Infinity;
+            const threshold = Math.max(planMeta.baseDailyMain * 1.25, planMeta.baseDailyMain + 2);
+
+            if (openMain.length > 0 && paceIfMainOnly <= threshold) {
+              // Keep proportional revisit buffer (capped at baseline s3Total)
+              const baseS3Share = planMeta.totalTarget > 0 ? (planMeta.s3Total / planMeta.totalTarget) : 0.05;
+              const revTarget = openS3.length > 0 ? Math.min(planMeta.s3Total, Math.round(remaining * baseS3Share)) : 0;
+              const mainTarget = Math.max(0, remaining - revTarget);
+
+              if (openS1.length > 0 && openS2.length > 0) {
+                const baseS1Sum = openS1.reduce((s, idx) => s + baseRows[idx].baseTarget, 0);
+                const baseMainSum = openMain.reduce((s, idx) => s + baseRows[idx].baseTarget, 0) || 1;
+                const s1Share = Math.min(mainTarget, Math.round(mainTarget * (baseS1Sum / baseMainSum)));
+                const s2Share = Math.max(0, mainTarget - s1Share);
+                distribute(s1Share, openS1.length).forEach((v, k) => { adjTargets[openS1[k]] = v; });
+                distribute(s2Share, openS2.length).forEach((v, k) => { adjTargets[openS2[k]] = v; });
+                activeDaysForRate = openS2.length;
+                activeUnitsForRate = s2Share;
+                rateScopeEn = `the remaining ${openS2.length} main ${isSup ? 'audit' : 'house-visit'} days`;
+                rateScopeTa = `இனிவரும் ${openS2.length} முக்கிய ${isSup ? 'ஆய்வு' : 'களப்பணி'} நாட்களில்`;
+              } else {
+                const mSlots = openS2.length > 0 ? openS2 : openS1;
+                distribute(mainTarget, mSlots.length).forEach((v, k) => { adjTargets[mSlots[k]] = v; });
+                activeDaysForRate = mSlots.length;
+                activeUnitsForRate = mainTarget;
+                rateScopeEn = `the remaining ${mSlots.length} main ${isSup ? 'audit' : 'house-visit'} days`;
+                rateScopeTa = `இனிவரும் ${mSlots.length} முக்கிய ${isSup ? 'ஆய்வு' : 'களப்பணி'} நாட்களில்`;
+              }
+
+              if (openS3.length > 0) {
+                distribute(revTarget, openS3.length).forEach((v, k) => { adjTargets[openS3[k]] = v; });
+              }
+            } else {
+              // Heavy backlog or past Day 23: spread evenly across ALL remaining active days (incl. Revisits)
+              usedRevisitCatchup = openS3.length > 0;
+              distribute(remaining, openActive.length).forEach((v, k) => { adjTargets[openActive[k]] = v; });
+              activeDaysForRate = openActive.length;
+              activeUnitsForRate = remaining;
+              rateScopeEn = `all ${openActive.length} remaining days (including revisit days)`;
+              rateScopeTa = `இனிவரும் ${openActive.length} நாட்களில் (மறுவருகை நாட்கள் உட்பட)`;
+            }
+          }
+        } else {
+          // Target already achieved
+          activeDaysForRate = 0;
+          activeUnitsForRate = 0;
+        }
+      } else if (hasActuals && !autoAdjust) {
+        // Fixed baseline targets shown, calculate pace over remaining open main days
+        const openMainLeft = baseRows.filter((r, i) => i > lastLoggedIdx && r.stage === 2).length;
+        const openActLeft = baseRows.filter((r, i) => i > lastLoggedIdx && (r.stage <= 3)).length;
+        if (openMainLeft > 0) {
+          activeDaysForRate = openMainLeft;
+          activeUnitsForRate = remaining;
+        } else if (openActLeft > 0) {
+          activeDaysForRate = openActLeft;
+          activeUnitsForRate = remaining;
+        } else {
+          activeDaysForRate = 0;
+          activeUnitsForRate = remaining;
+        }
+      }
+
+      // Update each table row in-place & compute stage sums
+      currentRows = [];
+      let cumul = 0;
+      const stageSums = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      baseRows.forEach((r, i) => {
+        const tr = trs[i];
+        const aVal = actuals[i];
+        const isPast = hasActuals && i <= lastLoggedIdx;
+        const isLogged = aVal !== null;
+        const adj = adjTargets[i];
+
+        tr.classList.toggle('row-logged', isLogged);
+        tr.classList.toggle('row-skipped', isPast && !isLogged);
+
+        // Effective value for cumul & extra column
+        let contrib = 0;
+        if (hasActuals && autoAdjust) {
+          contrib = isLogged ? aVal : (isPast ? 0 : adj);
+        } else {
+          contrib = isLogged ? aVal : (isPast ? 0 : r.baseTarget);
+        }
+        cumul += contrib;
+        stageSums[r.stage] += contrib;
+
+        const denom = Math.max(totalTarget, totalActual, 1);
+        const pct = Math.min(100, Math.round((cumul / denom) * 100));
+
+        // Render Target cell cleanly
+        const targetCell = tr.querySelector('.target-cell');
+        if (isLogged) {
+          const diff = aVal - r.baseTarget;
+          const chipClass = diff > 0 ? 'diff-up' : (diff < 0 ? 'diff-down' : 'diff-eq');
+          const chipTxt = diff > 0 ? `+${diff}` : `${diff}`;
+          targetCell.innerHTML = `<strong>${r.baseTarget}</strong><span class="diff-chip ${chipClass}">${chipTxt}</span>`;
+        } else if (isPast && !isLogged) {
+          targetCell.innerHTML = `<strong>${r.baseTarget}</strong><span class="target-was">(blank)</span>`;
+        } else if (hasActuals && autoAdjust && adj !== r.baseTarget) {
+          targetCell.innerHTML = `<strong style="color:#0f766e;">${adj}</strong><span class="target-was">(was ${r.baseTarget})</span>`;
+        } else {
+          targetCell.innerHTML = `<strong>${adj}</strong>`;
+        }
+
+        const displayUnitCount = isLogged ? aVal : (isPast ? 0 : (autoAdjust ? adj : r.baseTarget));
+        const extraStr = isSup
+          ? `${displayUnitCount * minsPerUnit}m`
+          : `${Math.round(displayUnitCount * planMeta.avgHh)}`;
+        tr.querySelector('.extra-cell').textContent = extraStr;
+        tr.querySelector('.cumul-cell').textContent = cumul;
+        tr.querySelector('.pct-cell').textContent = `${pct}%`;
+
+        currentRows.push({
+          day: r.day,
+          dateStr: r.dateStr,
+          stage: r.stage,
+          workEn: r.workEn,
+          workTa: r.workTa,
+          badgeClass: r.badgeClass,
+          baseTarget: r.baseTarget,
+          target: (hasActuals && autoAdjust && !isPast) ? adj : r.baseTarget,
+          adjTarget: adj,
+          isLogged,
+          isPast,
+          actual: aVal,
+          extra: extraStr,
+          cumul,
+          pct,
+          note: r.note
+        });
+      });
+
+      // Compute Daily Message metrics
+      const rawDailyRate = (activeDaysForRate > 0 && activeUnitsForRate > 0) ? (activeUnitsForRate / activeDaysForRate) : 0;
+      const avgDailyStr = rawDailyRate.toFixed(1);
+      const dailyRangeStr = formatRange(rawDailyRate);
+      const dailyMins = Math.round(rawDailyRate * minsPerUnit);
+      const dailyHrsStr = (dailyMins / 60).toFixed(1);
+      const durEn = formatDurationEn(dailyMins);
+      const durTa = formatDurationTa(dailyMins);
+
+      const unitEnSing = isSup ? 'entry' : 'household';
+      const unitEnPl = isSup ? 'entries' : 'households';
+      const unitShort = isSup ? 'entries' : 'HH';
+      const unitTaPl = isSup ? 'பதிவுகள்' : 'குடும்பங்கள்';
+      const unitTaAcc = isSup ? 'பதிவுகளை' : 'குடும்பங்களை';
+      const verbTa = isSup ? 'சரிபார்க்க' : 'கணக்கெடுக்க';
+      const verbEn = isSup ? 'reviewing' : 'covering';
+
+      let statusClass = '';
+      let statusText = 'Baseline Plan / அடிப்படை திட்டம்';
+      let msgEn = '';
+      let msgTa = '';
+      let subNote = '';
+      let reminderShort = '';
+
+      if (!hasActuals) {
+        statusClass = '';
+        statusText = 'Baseline Plan / அடிப்படை திட்டம்';
+        if (!isSup) {
+          const seExtraEn = planMeta.seHH > 0 ? `, including ${planMeta.seHH} SE verifications in Days 1–3` : '';
+          msgEn = `You need to spend about <span class="dr-hl-time">${durEn} per day</span> covering <span class="dr-hl-num">${dailyRangeStr} ${unitEnPl} / day</span> (avg ${avgDailyStr}) to achieve your target of <span class="dr-hl-num">${totalTarget.toLocaleString()} ${unitEnPl}</span> on time.`;
+          msgTa = `உங்கள் இலக்கான <span class="dr-hl-num">${totalTarget.toLocaleString()} ${unitTaAcc}</span> குறித்த நேரத்தில் முடிக்க, நீங்கள் தினமும் சுமார் <span class="dr-hl-time">${durTa}</span> செலவிட்டு நாளொன்றுக்கு <span class="dr-hl-num">${dailyRangeStr} ${unitTaPl}</span> (சராசரி ${avgDailyStr}) ${verbTa} வேண்டும்.`;
+          subNote = `Estimate based on ~${minsPerUnit} min/${unitEnSing} during ${rateScopeEn} (${planMeta.s2Total} HH), plus ${planMeta.s1Total} HH in Days 1–3${seExtraEn} and ${planMeta.s3Total} HH in Days 24–30.`;
+        } else {
+          const perEnumHrs = ((planMeta.perEnum * minsPerUnit) / 60).toFixed(1);
+          msgEn = `You need to spend about <span class="dr-hl-time">${durEn} per day</span> ${verbEn} <span class="dr-hl-num">${dailyRangeStr} ${unitEnPl} / day</span> (avg ${avgDailyStr}) to complete all <span class="dr-hl-num">${totalTarget.toLocaleString()} audit ${unitEnPl}</span> across ${planMeta.enumCount} enumerators (~${perEnumHrs} hrs each) on time.`;
+          msgTa = `${planMeta.enumCount} கணக்கெடுப்பாளர்களுக்கான மொத்த <span class="dr-hl-num">${totalTarget.toLocaleString()} சரிபார்ப்புப் ${unitTaAcc}</span> (ஒருவருக்கு ~${perEnumHrs} மணி நேரம்) குறித்த நேரத்தில் முடிக்க, நீங்கள் தினமும் சுமார் <span class="dr-hl-time">${durTa}</span> செலவிட்டு நாளொன்றுக்கு <span class="dr-hl-num">${dailyRangeStr} ${unitTaPl}</span> (சராசரி ${avgDailyStr}) ${verbTa} வேண்டும்.`;
+          subNote = `Estimate based on ~${minsPerUnit} min/${unitEnSing} during ${rateScopeEn} (${planMeta.s2Total} entries), plus ${planMeta.s1Total} in Days 1–3 and ${planMeta.s3Total} re-verifications in Days 24–30.`;
+        }
+        reminderShort = `Daily Target / தினசரி இலக்கு: ~${dailyHrsStr} hrs/day • ${dailyRangeStr} ${unitShort}/day • Total: ${totalTarget} ${unitShort}`;
+      } else if (remaining === 0) {
+        statusClass = 'status-done';
+        statusText = surplus > 0 ? `Achieved (+${surplus}) / முடிந்தது` : 'Target Achieved / இலக்கு முடிந்தது';
+        msgEn = `Target Achieved! You completed <span class="dr-hl-num">${totalActual.toLocaleString()} / ${totalTarget.toLocaleString()} ${unitEnPl}</span> (0 remaining). Use the remaining days for locked houses, corrections, and final app sync.`;
+        msgTa = `இலக்கு நிறைவடைந்தது! நீங்கள் மொத்த <span class="dr-hl-num">${totalTarget.toLocaleString()} ${unitTaPl}</span> இல் <span class="dr-hl-num">${totalActual.toLocaleString()} ${unitTaAcc}</span> முடித்துள்ளீர்கள் (மீதம் 0). மீதமுள்ள நாட்களை பூட்டிய வீடுகள் மற்றும் இறுதி ஒத்திசைவுக்குப் பயன்படுத்தவும்.`;
+        subNote = surplus > 0 ? `Note: Actual total exceeds initial AHL target by +${surplus} ${unitShort}.` : 'All planned targets are complete.';
+        reminderShort = `Target Achieved / இலக்கு முடிந்தது: ${totalActual} / ${totalTarget} ${unitShort} (0 remaining)`;
+      } else if (activeDaysForRate === 0) {
+        statusClass = 'status-urgent';
+        statusText = `Urgent (${remaining} left) / உடனடி நடவடிக்கை`;
+        msgEn = `No open days remain! You completed <span class="dr-hl-num">${totalActual.toLocaleString()} / ${totalTarget.toLocaleString()} ${unitEnPl}</span> (${pctDone}%), and <span class="dr-hl-time">${remaining.toLocaleString()} ${unitEnPl} still remain</span>. Complete immediately and inform your Supervisor.`;
+        msgTa = `மீதமுள்ள நாட்கள் இல்லை! இதுவரை <span class="dr-hl-num">${totalActual.toLocaleString()} / ${totalTarget.toLocaleString()} ${unitTaPl}</span> (${pctDone}%) முடிந்துள்ளன; இன்னும் <span class="dr-hl-time">${remaining.toLocaleString()} ${unitTaPl}</span> மீதமுள்ளன. உடனடியாக முடித்து மேற்பார்வையாளரிடம் தெரிவிக்கவும்.`;
+        subNote = `All 35 days have entries logged with ${remaining} ${unitShort} still pending.`;
+        reminderShort = `URGENT: ${remaining} ${unitShort} remaining with 0 open days left!`;
+      } else {
+        if (variance > 0) {
+          statusClass = 'status-ahead';
+          statusText = `Ahead (+${variance} ${unitShort}) / முந்துதல்`;
+        } else if (variance === 0) {
+          statusClass = '';
+          statusText = 'On Track / திட்டப்படி';
+        } else {
+          statusClass = usedFinalCatchup ? 'status-urgent' : 'status-behind';
+          statusText = `Behind (${variance} ${unitShort}) / புதுப்பிக்கப்பட்டது`;
+        }
+
+        const autoNoteEn = autoAdjust ? 'Updated Plan: ' : 'Fixed Baseline (Auto-Adjust OFF): ';
+        const autoNoteTa = autoAdjust ? 'புதுப்பிக்கப்பட்ட திட்டம்: ' : 'அடிப்படை திட்டம் (தானியங்கி மாற்றம் நிறுத்தம்): ';
+        msgEn = `<strong>${autoNoteEn}</strong>Based on <span class="dr-hl-num">${totalActual.toLocaleString()} completed</span> (${pctDone}%), <span class="dr-hl-num">${remaining.toLocaleString()} ${unitEnPl} remain</span>. You now need to spend about <span class="dr-hl-time">${durEn} per day</span> ${verbEn} <span class="dr-hl-num">${dailyRangeStr} ${unitEnPl} / day</span> (avg ${avgDailyStr}) across ${rateScopeEn} to finish on time.`;
+        msgTa = `<strong>${autoNoteTa}</strong>இதுவரை <span class="dr-hl-num">${totalActual.toLocaleString()} ${unitTaPl}</span> (${pctDone}%) முடிக்கப்பட்ட நிலையில், இன்னும் <span class="dr-hl-num">${remaining.toLocaleString()} ${unitTaPl}</span> மீதமுள்ளன. குறித்த நேரத்தில் முடிக்க, ${rateScopeTa} தினமும் சுமார் <span class="dr-hl-time">${durTa}</span> செலவிட்டு நாளொன்றுக்கு <span class="dr-hl-num">${dailyRangeStr} ${unitTaPl}</span> (சராசரி ${avgDailyStr}) ${verbTa} வேண்டும்.`;
+
+        const extraFlags = [];
+        if (usedRevisitCatchup) extraFlags.push('Heavy backlog: revisit days (Days 24–30) are now used for catch-up.');
+        if (usedFinalCatchup) extraFlags.push('Critical delay: final check days (Days 31–34) are now used for catch-up.');
+        extraFlags.push(`Logged through Day ${lastLoggedIdx + 1} (planned through Day ${lastLoggedIdx + 1}: ${plannedThroughLast} ${unitShort}, variance: ${variance >= 0 ? '+' : ''}${variance} ${unitShort}).`);
+        subNote = extraFlags.join(' ');
+        reminderShort = `Updated / புதுப்பிக்கப்பட்டது: ~${dailyHrsStr} hrs/day • ${dailyRangeStr} ${unitShort}/day • Remaining: ${remaining} ${unitShort}`;
+      }
+
+      const rateVal = (remaining === 0 && hasActuals) ? '0' : (activeDaysForRate === 0 ? `${remaining}` : `${dailyRangeStr} ${unitShort}`);
+      const timeVal = (remaining === 0 && hasActuals) ? '0 hrs' : (activeDaysForRate === 0 ? 'Now' : `~${dailyHrsStr} hrs`);
+      const remVal = hasActuals ? `${remaining.toLocaleString()} ${unitShort}` : `${totalTarget.toLocaleString()} ${unitShort}`;
+      const rateLbl = isSup ? 'entries/day • பதிவு/நாள்' : 'per day • குடும்பம்/நாள்';
+      const remLbl = hasActuals ? 'remaining • மீதம்' : 'total target • மொத்த இலக்கு';
+
+      lastSummary = { msgEn, msgTa, subNote, statusText, statusClass, timeVal, rateVal, remVal, rateLbl, remLbl, reminderShort };
+
+      // Render KPI Strip (updates live with replanning!)
+      if (!isSup) {
+        document.getElementById('kpiStrip').innerHTML = `
+          <div class="kpi"><div class="kpi-label"><span class="lang-en">Population</span> <span class="lang-ta">மக்கள் தொகை</span></div><div class="kpi-val">${planMeta.pop.toLocaleString()}</div><div class="kpi-sub">Avg ${planMeta.avgHh.toFixed(1)} / HH</div></div>
+          <div class="kpi alt"><div class="kpi-label"><span class="lang-en">Census Houses</span> <span class="lang-ta">வீடுகள்</span></div><div class="kpi-val">${planMeta.houses.toLocaleString()}</div><div class="kpi-sub">${totalTarget.toLocaleString()} Households</div></div>
+          <div class="kpi"><div class="kpi-label"><span class="lang-en">${hasActuals && autoAdjust ? 'Updated / Day' : 'Daily Target'}</span> <span class="lang-ta">தினசரி இலக்கு</span></div><div class="kpi-val">${activeDaysForRate > 0 ? `${avgDailyStr} HH` : (remaining === 0 ? '0 HH' : `${remaining} HH`)}</div><div class="kpi-sub">${hasActuals ? `${remaining} HH remaining` : 'House Visits (Days 4–23)'}</div></div>
+          <div class="kpi alt"><div class="kpi-label"><span class="lang-en">${hasActuals && autoAdjust ? 'Updated Time' : 'Est. Field Time'}</span> <span class="lang-ta">நேரம்</span></div><div class="kpi-val">${timeVal}</div><div class="kpi-sub">~${minsPerUnit} min / HH</div></div>
+        `;
+      } else {
+        const perEnumHours = ((planMeta.perEnum * minsPerUnit) / 60).toFixed(1);
+        const totalHours = ((totalTarget * minsPerUnit) / 60).toFixed(1);
+        document.getElementById('kpiStrip').innerHTML = `
+          <div class="kpi"><div class="kpi-label"><span class="lang-en">Total Audits</span> <span class="lang-ta">மொத்த ஆய்வு</span></div><div class="kpi-val">${totalTarget}</div><div class="kpi-sub">${planMeta.enumCount} × ${planMeta.perEnum} entries</div></div>
+          <div class="kpi alt"><div class="kpi-label"><span class="lang-en">Per Person (${planMeta.perEnum})</span> <span class="lang-ta">ஒருவருக்கு நேரம்</span></div><div class="kpi-val">~${perEnumHours} hrs</div><div class="kpi-sub">At ${minsPerUnit} min / entry</div></div>
+          <div class="kpi"><div class="kpi-label"><span class="lang-en">${hasActuals && autoAdjust ? 'Updated / Day' : 'Daily Target'}</span> <span class="lang-ta">தினசரி இலக்கு</span></div><div class="kpi-val">${activeDaysForRate > 0 ? `${avgDailyStr}` : (remaining === 0 ? '0' : `${remaining}`)}</div><div class="kpi-sub">${hasActuals ? `${remaining} remaining` : 'Entries / day (Days 4–23)'}</div></div>
+          <div class="kpi alt"><div class="kpi-label"><span class="lang-en">${hasActuals && autoAdjust ? 'Updated Time' : 'Est. Total Time'}</span> <span class="lang-ta">மொத்த நேரம்</span></div><div class="kpi-val">${hasActuals && autoAdjust ? timeVal : `~${totalHours} hrs`}</div><div class="kpi-sub">${hasActuals && autoAdjust ? 'per day now' : 'Across 35 days'}</div></div>
+        `;
+      }
+
+      // Render Bulletproof Daily Time & Target Message Box (PURE BLOCK + TABLE, ALWAYS EN & TA!)
+      const box = document.getElementById('dailyActionBox');
+      box.className = `daily-req-box ${statusClass}`.trim();
+      box.innerHTML = `
+        <table class="dr-head-tbl">
+          <tr>
+            <td style="width:68%;" class="dr-head-title">
+              ${isSup ? 'Daily Review Time &amp; Target / தினசரி ஆய்வு நேரம் மற்றும் இலக்கு' : 'Daily Time &amp; Target Message / தினசரி பணி நேரம் மற்றும் இலக்கு'}
+            </td>
+            <td style="width:32%; text-align:right;">
+              <span class="dr-status-pill">${escHtml(statusText)}</span>
+            </td>
+          </tr>
+        </table>
+        <div class="dr-body">
+          <div class="dr-msg-line dr-msg-en"><span class="dr-lang-tag">English</span>${msgEn}</div>
+          <div class="dr-msg-line dr-msg-ta"><span class="dr-lang-tag ta-tag">தமிழ்</span>${msgTa}</div>
+          <span class="dr-note">${escHtml(subNote)}</span>
+        </div>
+        <table class="dr-stats-tbl">
+          <tr>
+            <td>
+              <div class="dr-stat-val time-val">${escHtml(timeVal)}</div>
+              <div class="dr-stat-lbl">Time / Day • மணி / நாள்</div>
+            </td>
+            <td>
+              <div class="dr-stat-val">${escHtml(rateVal)}</div>
+              <div class="dr-stat-lbl">${escHtml(rateLbl)}</div>
+            </td>
+            <td>
+              <div class="dr-stat-val">${escHtml(remVal)}</div>
+              <div class="dr-stat-lbl">${escHtml(remLbl)}</div>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      // Stage strip (live updated totals!)
+      if (!isSup) {
+        document.getElementById('stageStrip').innerHTML = `
+          <div class="stage-pill st-start"><strong>Days 1–3: Setup &amp; SE</strong>${stageSums[1]} HH — Sync &amp; SE verify</div>
+          <div class="stage-pill st-visit"><strong>Days 4–23: House Visits</strong>${stageSums[2]} HH</div>
+          <div class="stage-pill st-revisit"><strong>Days 24–30: Revisits</strong>${stageSums[3]} HH • ${escHtml(planMeta.cbWin)}</div>
+          <div class="stage-pill st-final"><strong>Days 31–35: Final Check</strong>${stageSums[4] > 0 ? `${stageSums[4]} HH catch-up` : 'Corrections &amp; handover'}</div>
+        `;
+      } else {
+        document.getElementById('stageStrip').innerHTML = `
+          <div class="stage-pill st-start"><strong>Days 1–3: Setup &amp; Sync</strong>${stageSums[1]} entries • Teams</div>
+          <div class="stage-pill st-visit"><strong>Days 4–23: Audit &amp; Checks</strong>${stageSums[2]} entries</div>
+          <div class="stage-pill st-revisit"><strong>Days 24–30: Re-verify</strong>${stageSums[3]} entries</div>
+          <div class="stage-pill st-final"><strong>Days 31–35: Sign-off</strong>${stageSums[4] > 0 ? `${stageSums[4]} catch-up` : 'Circle handover'}</div>
+        `;
+      }
+
+      // Progress bar
+      document.getElementById('progressLabel').textContent = `Actual Progress: ${totalActual} / ${totalTarget} ${unitShort} (${pctDone}%) • Days checked: ${doneDays}/35`;
+      document.getElementById('progressRight').textContent = `Remaining: ${remaining} ${unitShort} • Rows with ${isSup ? 'flags' : 'locked HH'}: ${pendingCount}`;
+      document.getElementById('progressFill').style.width = `${pctDone}%`;
+
+      // Footer totals row
+      document.getElementById('planFoot').innerHTML = `
+        <tr>
+          <td colspan="3" style="text-align:right;">TOTAL / மொத்தம்</td>
+          <td class="num">${totalTarget}</td>
+          <td class="num">-</td>
+          <td class="num">${Math.max(totalTarget, totalActual)}</td>
+          <td class="num">${pctDone}%</td>
+          <td class="num">${totalActual}</td>
+          <td class="center">${pendingCount}</td>
+          <td class="center">${doneDays}/35</td>
+          <td>${remaining === 0 && hasActuals ? 'Completed!' : `Remaining: ${remaining} ${unitShort}`}</td>
+        </tr>
+      `;
+
+      // Update Mode badge with Live Auto-Plan status
+      const baseMode = isSup ? 'Supervisor Mode' : 'Enumerator Mode';
+      document.getElementById('modeBadge').textContent = (hasActuals && autoAdjust) ? `${baseMode} • Auto-Adjusted` : baseMode;
+    }
+
+    async function downloadPDF() {
+      const btn = document.getElementById('pdfBtn');
+      const eb = (document.getElementById('ebNumber').value.trim() || 'EB').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const isSup = getRole() === 'supervisor';
+      const orientBtn = document.querySelector('[data-orient-btn].active');
+      const orient = orientBtn ? orientBtn.dataset.orientBtn : 'portrait';
+      const isLand = orient === 'landscape';
+      const fileName = `Census_PE_Plan_${eb}_${isSup ? 'Supervisor' : 'Enumerator'}.pdf`;
+
+      if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+        alert('Offline mode: PDF libraries could not load. Opening Print dialog instead.');
+        window.print();
+        return;
+      }
+
+      const origHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Generating PDF...';
+
+      const prevScrollX = window.scrollX || window.pageXOffset || 0;
+      const prevScrollY = window.scrollY || window.pageYOffset || 0;
+      window.scrollTo(0, 0);
+
+      const targetW = isLand ? 1120 : 794;
+      const rowPad = isLand ? '3px 4px' : '5px 4px';
+      const fontSizeTbl = isLand ? '9.8px' : '10.6px';
+      const splitDay = isLand ? 13 : 15;
+      const COL_WIDTHS = ['4%', '11%', '18%', '8%', '7%', '7%', '5%', '8%', '9%', '4%', '19%'];
+
+      function buildHeader(pageLabel) {
+        const h = document.createElement('table');
+        h.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;background:#16324f;color:#fff;border-radius:6px;margin-bottom:7px;';
+        const tr = document.createElement('tr');
+        const tdL = document.createElement('td');
+        tdL.style.cssText = 'width:80%;border:none;padding:9px 13px;vertical-align:middle;color:#fff;';
+        tdL.innerHTML = `<div style="font-size:15.5px;font-weight:700;line-height:1.25;">${isSup ? `Census PE 35-Day Supervisor Plan (${escHtml(eb)})` : `Census PE 35-Day Enumerator Plan (${escHtml(eb)})`} — ${pageLabel}</div><div style="font-size:10.5px;color:#dbeafe;margin-top:2px;">Adaptive Bilingual Field Planner (Jan 25 – Feb 28) / மக்கள்தொகை கணக்கெடுப்பு 35 நாள் திட்டம்</div>`;
+        const tdR = document.createElement('td');
+        tdR.style.cssText = 'width:20%;border:none;padding:9px 13px;vertical-align:middle;text-align:right;color:#fff;';
+        tdR.innerHTML = `<span style="display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:700;white-space:nowrap;">${isLand ? 'A4 Landscape' : 'A4 Portrait'}</span>`;
+        tr.appendChild(tdL);
+        tr.appendChild(tdR);
+        h.appendChild(tr);
+        return h;
+      }
+
+      function buildActionBoxClone() {
+        const src = document.getElementById('dailyActionBox');
+        const clone = src.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.style.cssText = 'display:block;width:100%;background:#ffffff;border:2px solid #0f766e;border-radius:7px;margin-bottom:7px;overflow:visible;';
+        let hdrBg = '#0f766e', statsBg = '#f0fdfa';
+        if (lastSummary.statusClass === 'status-ahead' || lastSummary.statusClass === 'status-done') {
+          clone.style.borderColor = '#059669'; hdrBg = '#059669'; statsBg = '#ecfdf5';
+        } else if (lastSummary.statusClass === 'status-behind') {
+          clone.style.borderColor = '#d97706'; hdrBg = '#b45309'; statsBg = '#fffbeb';
+        } else if (lastSummary.statusClass === 'status-urgent') {
+          clone.style.borderColor = '#dc2626'; hdrBg = '#b91c1c'; statsBg = '#fef2f2';
+        }
+
+        const ht = clone.querySelector('.dr-head-tbl');
+        if (ht) {
+          ht.style.cssText = `width:100%;border-collapse:collapse;table-layout:fixed;background:${hdrBg};color:#fff;`;
+          ht.querySelectorAll('td').forEach(td => { td.style.cssText += 'border:none;padding:5px 10px;color:#fff;vertical-align:middle;'; });
+        }
+        const hTitle = clone.querySelector('.dr-head-title');
+        if (hTitle) hTitle.style.cssText += `font-size:${isLand ? '11.5px' : '12px'};font-weight:800;`;
+        const hPill = clone.querySelector('.dr-status-pill');
+        if (hPill) hPill.style.cssText = 'display:inline-block;background:rgba(255,255,255,0.24);border:1px solid rgba(255,255,255,0.55);color:#fff;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700;white-space:nowrap;';
+
+        const body = clone.querySelector('.dr-body');
+        if (body) body.style.cssText = 'display:block;width:100%;padding:8px 12px;background:#ffffff;';
+        clone.querySelectorAll('.dr-msg-line').forEach(m => {
+          m.style.display = 'block';
+          m.style.width = '100%';
+          m.style.fontSize = isLand ? '10.6px' : '11.2px';
+          m.style.lineHeight = '1.5';
+          m.style.color = '#0f172a';
+        });
+        const taLine = clone.querySelector('.dr-msg-ta');
+        if (taLine) {
+          taLine.style.marginTop = '5px';
+          taLine.style.paddingTop = '5px';
+          taLine.style.borderTop = '1px dashed #94a3b8';
+          taLine.style.lineHeight = '1.6';
+        }
+        const note = clone.querySelector('.dr-note');
+        if (note) note.style.cssText = 'display:block;margin-top:4px;font-size:9px;color:#475569;line-height:1.35;';
+
+        const st = clone.querySelector('.dr-stats-tbl');
+        if (st) {
+          st.style.cssText = `width:100%;border-collapse:collapse;table-layout:fixed;border-top:1px solid #cbd5e1;background:${statsBg};`;
+          st.querySelectorAll('td').forEach((td, i) => {
+            td.style.cssText = `border:none;${i < 2 ? 'border-right:1px solid #cbd5e1;' : ''}padding:5px 6px;text-align:center;vertical-align:middle;`;
+          });
+        }
+        clone.querySelectorAll('.dr-stat-val').forEach(v => { v.style.fontSize = '13.5px'; v.style.fontWeight = '800'; });
+        clone.querySelectorAll('.dr-stat-lbl').forEach(l => { l.style.fontSize = '8.8px'; l.style.color = '#475569'; });
+        return clone;
+      }
+
+      function buildTableChunk(startIdx, endIdx, labelText, includeFoot) {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'box-sizing:border-box;width:100%;';
+        const lbl = document.createElement('div');
+        lbl.textContent = labelText;
+        lbl.style.cssText = 'font-size:11.5px;font-weight:700;color:#16324f;margin:5px 0 4px 0;';
+        wrap.appendChild(lbl);
+
+        const tbl = document.createElement('table');
+        tbl.style.cssText = `box-sizing:border-box;width:100%;border-collapse:collapse;table-layout:fixed;font-size:${fontSizeTbl};line-height:1.25;`;
+
+        const thead = document.createElement('thead');
+        const hRow = document.createElement('tr');
+        document.querySelectorAll('#planHead th').forEach((th, i) => {
+          const c = document.createElement('th');
+          c.style.cssText = `box-sizing:border-box;width:${COL_WIDTHS[i]};background:#16324f;color:#fff;border:1px solid #94a3b8;padding:5px 3px;font-size:9.2px;text-align:center;word-wrap:break-word;overflow-wrap:break-word;`;
+          c.innerHTML = th.innerHTML;
+          hRow.appendChild(c);
+        });
+        thead.appendChild(hRow);
+        tbl.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        const rows = Array.from(document.querySelectorAll('#planBody tr')).slice(startIdx, endIdx);
+        rows.forEach((tr, rIdx) => {
+          const row = document.createElement('tr');
+          if (tr.classList.contains('row-logged')) row.style.background = '#f0fdf4';
+          else if (tr.classList.contains('row-skipped')) row.style.background = '#fef9c3';
+          else if (rIdx % 2 === 1) row.style.background = '#f8fafc';
+
+          Array.from(tr.children).forEach((td, cIdx) => {
+            const c = document.createElement('td');
+            const isCenter = cIdx === 0 || cIdx === 9;
+            const isNum = cIdx >= 3 && cIdx <= 7;
+            c.style.cssText = `box-sizing:border-box;width:${COL_WIDTHS[cIdx]};border:1px solid #cbd5e1;padding:${rowPad};vertical-align:middle;word-wrap:break-word;overflow-wrap:break-word;text-align:${isCenter ? 'center' : (isNum ? 'right' : 'left')};`;
+            if (cIdx === 2) {
+              const badge = td.querySelector('.badge');
+              const txt = badge ? badge.innerText.trim() : td.innerText.trim();
+              let bg = '#dcfce7', fg = '#166534';
+              if (txt.includes('Setup') || txt.includes('தொடக்கம்')) { bg = '#dbeafe'; fg = '#1e40af'; }
+              else if (txt.includes('Revisit') || txt.includes('மறுவருகை') || txt.includes('Re-ver')) { bg = '#fef3c7'; fg = '#92400e'; }
+              else if (txt.includes('Final') || txt.includes('இறுதி')) { bg = '#f3e8ff'; fg = '#6b21a8'; }
+              c.innerHTML = `<span style="display:inline-block;background:${bg};color:${fg};padding:2px 4px;border-radius:4px;font-size:8.8px;font-weight:700;line-height:1.2;">${escHtml(txt)}</span>`;
+            } else if (cIdx === 3) {
+              c.innerHTML = td.innerHTML;
+            } else if (cIdx === 9) {
+              const chk = td.querySelector('.done-check');
+              c.textContent = chk && chk.checked ? '☑' : '☐';
+              c.style.fontSize = '12.5px';
+            } else {
+              const ed = td.querySelector('.editable');
+              c.textContent = ed ? ed.innerText.trim() : td.innerText.trim();
+              if (cIdx === 1 || cIdx === 7) c.style.fontWeight = '700';
+              if (cIdx === 7 && c.textContent) c.style.color = '#0f766e';
+            }
+            row.appendChild(c);
+          });
+          tbody.appendChild(row);
+        });
+        tbl.appendChild(tbody);
+
+        if (includeFoot) {
+          const origFoot = document.getElementById('planFoot').cloneNode(true);
+          origFoot.querySelectorAll('td').forEach((td, fIdx) => {
+            const align = fIdx === 0 ? 'right' : (fIdx >= 1 && fIdx <= 5 ? 'right' : (fIdx >= 6 && fIdx <= 7 ? 'center' : 'left'));
+            td.style.cssText = `box-sizing:border-box;background:#e2e8f0;border:1px solid #94a3b8;padding:5px 4px;font-size:9.8px;font-weight:700;text-align:${align};`;
+          });
+          tbl.appendChild(origFoot);
+        }
+
+        wrap.appendChild(tbl);
+        return wrap;
+      }
+
+      const baseStyle = `box-sizing:border-box;width:${targetW}px;padding:10px;background:#fff;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Tamil",Roboto,Arial,sans-serif;`;
+
+      // Page 1
+      const page1 = document.createElement('div');
+      page1.style.cssText = baseStyle;
+      page1.appendChild(buildHeader('Page 1 / 2'));
+
+      const profileTbl = document.getElementById('profileBar').cloneNode(true);
+      profileTbl.removeAttribute('id');
+      profileTbl.style.cssText = 'box-sizing:border-box;width:100%;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #16324f;padding:6px 10px;margin-bottom:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;font-size:10.5px;';
+      page1.appendChild(profileTbl);
+
+      const kpiClone = document.getElementById('kpiStrip').cloneNode(true);
+      kpiClone.removeAttribute('id');
+      kpiClone.style.cssText = 'box-sizing:border-box;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:7px;';
+      kpiClone.querySelectorAll('.kpi').forEach(k => {
+        k.style.padding = '5px 6px';
+        k.querySelector('.kpi-label').style.fontSize = '8.8px';
+        k.querySelector('.kpi-val').style.fontSize = '15px';
+        k.querySelector('.kpi-sub').style.fontSize = '8.8px';
+      });
+      page1.appendChild(kpiClone);
+
+      page1.appendChild(buildActionBoxClone());
+
+      const progClone = document.querySelector('.progress-wrap').cloneNode(true);
+      progClone.style.cssText = 'box-sizing:border-box;width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:5px 10px;margin-bottom:7px;';
+      const pTop = progClone.querySelector('.progress-top');
+      if (pTop) pTop.style.fontSize = '9.8px';
+      page1.appendChild(progClone);
+
+      const stageClone = document.getElementById('stageStrip').cloneNode(true);
+      stageClone.removeAttribute('id');
+      stageClone.style.cssText = 'box-sizing:border-box;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px;';
+      stageClone.querySelectorAll('.stage-pill').forEach(s => {
+        s.style.padding = '4px 6px';
+        s.style.fontSize = '9.2px';
+      });
+      page1.appendChild(stageClone);
+
+      page1.appendChild(buildTableChunk(0, splitDay, `Days 1–${splitDay} Schedule / முதல் ${splitDay} நாட்கள் அட்டவணை`, false));
+
+      // Page 2
+      const page2 = document.createElement('div');
+      page2.style.cssText = baseStyle;
+      page2.appendChild(buildHeader('Page 2 / 2'));
+
+      const remBar = document.createElement('div');
+      remBar.style.cssText = 'box-sizing:border-box;width:100%;background:#f0fdfa;border:1.5px solid #0f766e;border-radius:5px;padding:6px 10px;margin-bottom:6px;font-size:10.5px;font-weight:700;color:#0f766e;text-align:center;';
+      remBar.textContent = lastSummary.reminderShort;
+      page2.appendChild(remBar);
+
+      page2.appendChild(buildTableChunk(splitDay, 35, `Days ${splitDay + 1}–35 Schedule & Totals / மீதமுள்ள ${35 - splitDay} நாட்கள் அட்டவணை`, true));
+
+      const footerClone = document.querySelector('.footer-box').cloneNode(true);
+      footerClone.style.cssText = 'box-sizing:border-box;width:100%;margin-top:10px;padding:8px 11px;background:#fffbeb;border:1px solid #d97706;border-radius:5px;font-size:9.8px;color:#78350f;line-height:1.35;';
+      const creditClone = document.querySelector('.credit-line').cloneNode(true);
+      creditClone.style.cssText = 'box-sizing:border-box;width:100%;margin-top:7px;padding:8px 11px;background:#16324f;color:#fff;border-radius:5px;text-align:center;font-size:10.8px;font-weight:700;';
+      page2.appendChild(footerClone);
+      page2.appendChild(creditClone);
+
+      const stageEl = document.createElement('div');
+      stageEl.style.cssText = `position:absolute;top:0;left:0;width:${targetW}px;background:#ffffff;z-index:99999;pointer-events:none;`;
+      document.body.appendChild(stageEl);
+
+      async function capturePage(el) {
+        stageEl.innerHTML = '';
+        stageEl.appendChild(el);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const w = el.scrollWidth;
+        const h = el.scrollHeight;
+        return await html2canvas(el, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          x: 0,
+          y: 0,
+          width: w,
+          height: h,
+          windowWidth: w,
+          windowHeight: h,
+          logging: false
+        });
+      }
+
+      try {
+        const c1 = await capturePage(page1);
+        const c2 = await capturePage(page2);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: orient });
+        const margin = 5;
+        const maxW = pdf.internal.pageSize.getWidth() - margin * 2;
+        const maxH = pdf.internal.pageSize.getHeight() - margin * 2;
+
+        function placeCanvas(canvas, isFirst) {
+          if (!isFirst) pdf.addPage();
+          let drawW = maxW;
+          let drawH = (canvas.height * drawW) / canvas.width;
+          if (drawH > maxH) {
+            drawH = maxH;
+            drawW = (canvas.width * drawH) / canvas.height;
+          }
+          const offsetX = margin + (maxW - drawW) / 2;
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', offsetX, margin, drawW, drawH);
+        }
+
+        placeCanvas(c1, true);
+        placeCanvas(c2, false);
+        pdf.save(fileName);
+      } catch (err) {
+        alert('Direct PDF download failed in this browser. Opening Print dialog instead.');
+        window.print();
+      } finally {
+        document.body.removeChild(stageEl);
+        window.scrollTo(prevScrollX, prevScrollY);
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+      }
+    }
+
+    function downloadCSV() {
+      if (!currentRows.length) generatePlan();
+      const isSup = getRole() === 'supervisor';
+      const eb = (document.getElementById('ebNumber').value.trim() || 'EB').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const name = document.getElementById('enumName').value.trim() || '-';
+
+      const msgEnPlain = (document.getElementById('dailyActionBox').querySelector('.dr-msg-en')?.textContent || '').replace(/^English\s*/i, '').replace(/\s+/g, ' ').replace(/"/g, '""').trim();
+      const msgTaPlain = (document.getElementById('dailyActionBox').querySelector('.dr-msg-ta')?.textContent || '').replace(/^தமிழ்\s*/, '').replace(/\s+/g, ' ').replace(/"/g, '""').trim();
+
+      const csvRows = [
+        '\uFEFF"Census PE 35-Day Work Plan (Unofficial Personal Aid)"',
+        `"Name","${name.replace(/"/g, '""')}","Role","${isSup ? 'Supervisor' : 'Enumerator'}","Block/Circle","${eb}"`,
+        `"Status","${lastSummary.statusText.replace(/"/g, '""')}"`,
+        `"Daily Commitment (EN)","${msgEnPlain}"`,
+        `"Daily Commitment (TA)","${msgTaPlain}"`,
+        `"Disclaimer","NOT an official government application or circular of ORGI / Directorate of Census Operations."`,
+        '',
+        ['Day', 'Date', 'Work Type', 'Baseline Target', 'Plan Target (Auto)', isSup ? 'Est. Time' : 'Est. Pop', 'Cumul.', '%', isSup ? 'Checked' : 'Actual HH', isSup ? 'Flagged' : 'Locked/Pending', 'Done', 'Remarks'].join(',')
+      ];
+
+      const trs = document.querySelectorAll('#planBody tr');
+      currentRows.forEach((r, idx) => {
+        const tr = trs[idx];
+        const c1 = tr ? tr.querySelector('.actual-cell').innerText.trim() : '';
+        const c2 = tr ? tr.querySelector('.pending-cell').innerText.trim() : '';
+        const remark = tr ? tr.querySelector('.note-cell').innerText.trim() : r.note;
+        const done = tr && tr.querySelector('.done-check').checked ? 'Yes' : 'No';
+
+        csvRows.push([
+          r.day,
+          `"${r.dateStr}"`,
+          `"${r.workEn} / ${r.workTa}"`,
+          r.baseTarget,
+          r.adjTarget,
+          `"${r.extra}"`,
+          r.cumul,
+          `${r.pct}%`,
+          `"${c1.replace(/"/g, '""')}"`,
+          `"${c2.replace(/"/g, '""')}"`,
+          done,
+          `"${remark.replace(/"/g, '""')}"`
+        ].join(','));
+      });
+
+      csvRows.push('');
+      csvRows.push('"DESIGNED BY RAMACHANDRAN TS, (FIELD TRAINER), ELT, GHSS ERASAKKANAYAKANUR, THENI DISTRICT"');
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Census_PE_Plan_${eb}_${isSup ? 'Supervisor' : 'Enumerator'}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedStateIfPresent();
+      generatePlan();
+    });
+  </script>
+</body>
+</html>
